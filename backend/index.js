@@ -4,7 +4,6 @@ const cors = require("cors");
 const dotenv = require("dotenv").config();
 
 const connectDb = require("./config/db");
-const userRoutes = require("./routes/authRoute");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -12,11 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 connectDb();
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://127.0.0.1:5173",
-      "process.env.FRONTEND_URI",
-    ],
+    origin: "https://shopnext-ecommerce-backend.onrender.com",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
@@ -27,7 +22,7 @@ app.get("/", (req, res) => {
 });
 
 // routes
-app.use("/api/auth", userRoutes);
+app.use("/api/auth", require("./routes/authRoute"));
 app.use("/api/products", require("./routes/productRoutes"));
 app.use("/api/orders", require("./routes/orderRoutes"));
 app.use("/api/payment", require("./routes/paymentRoute"));
